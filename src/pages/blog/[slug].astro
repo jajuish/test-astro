@@ -1,0 +1,38 @@
+---
+import { PortableText } from 'astro-portabletext';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {
+  BLOG_ARTICLE_QUERY,
+  BLOG_ARTICLES_QUERY,
+  getSanityImageUrl,
+  sanityClient,
+} from '../../lib/sanity';
+
+export async function getStaticPaths() {
+  const articles = await sanityClient.fetch(BLOG_ARTICLES_QUERY);
+
+  return articles.map((article) => ({
+    params: {slug: article.slug},
+  }));
+}
+
+const { slug } = Astro.params;
+const article = await sanityClient.fetch(BLOG_ARTICLE_QUERY, { slug });
+const imageUrl = getSanityImageUrl(article.mainImage, 1400);
+---
+
+<SiteLayout
+  title={`${article.title} | test-astro`}
+  description={article.excerpt ?? `Read ${article.title} on our blog.`}
+>
+  <article class="article">
+    <h1>{article.title}</h1>
+    {article.publishedAt && (
+      <p class="article-meta">{new Date(article.publishedAt).toLocaleDateString()}</p>
+    )}
+    {imageUrl && <img class="article-image" src={imageUrl} alt="" />}
+    {article.body?.length > 0 && (
+      <div class="portable-text"><PortableText value={article.body} /></div>
+    )}
+  </article>
+</SiteLayout>

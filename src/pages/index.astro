@@ -1,15 +1,65 @@
 ---
-import Counter from '../components/Counter.jsx';
+import { PortableText } from 'astro-portabletext';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import {
+  BLOG_ARTICLES_QUERY,
+  HOME_PAGE_QUERY,
+  getSanityImageUrl,
+  sanityClient,
+} from '../lib/sanity';
+
+const [homePage, articles] = await Promise.all([
+  sanityClient.fetch(HOME_PAGE_QUERY),
+  sanityClient.fetch(BLOG_ARTICLES_QUERY),
+]);
 ---
 
-<html lang="en">
-  <head>
-    <title>Astro + React Test</title>
-  </head>
+<SiteLayout
+  title={homePage ? `${homePage.title} | test-astro` : 'Home | test-astro'}
+  description="Discover our work, ideas, and latest articles."
+>
+  <section class="intro">
+    {homePage ? (
+      <>
+        <h1>{homePage.title}</h1>
+        {homePage.body?.length > 0 && (
+          <div class="portable-text"><PortableText value={homePage.body} /></div>
+        )}
+      </>
+    ) : (
+      <>
+        <h1>Your homepage is ready for Sanity content</h1>
+        <p>Publish the “Sample: Home” draft in the standalone Studio to display its content here.</p>
+      </>
+    )}
+  </section>
 
-  <body>
-    <h1>Hello Astro!</h1>
+  <section aria-labelledby="latest-articles">
+    <h2 id="latest-articles">Latest articles</h2>
+    {articles.length > 0 ? (
+      <div class="article-list">
+        {articles.slice(0, 3).map((article) => {
+          const imageUrl = getSanityImageUrl(article.mainImage, 900);
 
-    <Counter client:load />
-  </body>
-</html>
+          return (
+            <article class="article-card">
+              {imageUrl && (
+                <img
+                  class="article-image"
+                  src={imageUrl}
+                  alt=""
+                  loading="lazy"
+                />
+              )}
+              <h3><a href={`/blog/${article.slug}/`}>{article.title}</a></h3>
+              {article.excerpt && <p>{article.excerpt}</p>}
+            </article>
+          );
+        })}
+      </div>
+    ) : (
+      <p>No published articles yet. Publish an article in the standalone Studio to see it here.</p>
+    )}
+    <p><a href="/blog/">View all articles</a></p>
+  </section>
+</SiteLayout>

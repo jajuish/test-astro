@@ -1,5 +1,34 @@
 # Astro Starter Kit: Minimal
 
+## Sanity
+
+This Astro app connects to the Sanity project used by the standalone Studio in
+`../studio-test-astro`. The Studio remains separate and is not embedded in this
+app.
+
+Copy `.env.example` to `.env` if you need to restore the local configuration.
+The project ID and dataset are public configuration, not secrets.
+
+The Astro integration provides `sanityClient` from the `sanity:client` virtual
+module. The homepage, `/blog/` listing, and article pages fetch published
+content from Sanity at build time. Add a document type to the standalone Studio
+schema before querying it:
+
+```astro
+---
+import { sanityClient } from 'sanity:client';
+import { defineQuery } from 'groq';
+
+const query = defineQuery('*[_type == "page"]{title, slug, body}');
+const pages = await sanityClient.fetch(query);
+---
+```
+
+In the Studio at `../studio-test-astro`, publish the “Sample: Home” and “Sample:
+Building a Calmer Workday” drafts to make them visible to the public frontend.
+After publishing content, run a new Astro build and deploy it to update the
+static site.
+
 ```sh
 npm create astro@latest -- --template minimal
 ```

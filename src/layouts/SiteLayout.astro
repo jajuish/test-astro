@@ -1,0 +1,137 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Stories and ideas from our team.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">test-astro</a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">Built with Astro and Sanity</footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    font-family: system-ui, sans-serif;
+    color: #17212b;
+    background: #f7f8fa;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    max-width: 1080px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  a {
+    color: #175cd3;
+    text-underline-offset: 0.18em;
+  }
+
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #dfe3e8;
+  }
+
+  .site-header nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .brand {
+    color: inherit;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  main {
+    min-height: 70vh;
+    padding: 3rem 0;
+  }
+
+  .site-footer {
+    padding: 1.5rem 0;
+    border-top: 1px solid #dfe3e8;
+    color: #5d6875;
+    font-size: 0.9rem;
+  }
+
+  .intro {
+    max-width: 720px;
+    margin-bottom: 3rem;
+  }
+
+  .intro h1,
+  .article h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    line-height: 1.05;
+  }
+
+  .portable-text {
+    max-width: 720px;
+    font-size: 1.1rem;
+    line-height: 1.75;
+  }
+
+  .portable-text img,
+  .article-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+
+  .article-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .article-card {
+    padding: 1.5rem;
+    border: 1px solid #dfe3e8;
+    border-radius: 0.75rem;
+    background: #fff;
+  }
+
+  .article-card h3 {
+    margin: 0.5rem 0;
+  }
+
+  .article-card p,
+  .article-meta {
+    color: #5d6875;
+  }
+</style>

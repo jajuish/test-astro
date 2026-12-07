@@ -1,0 +1,25 @@
+---
+import { PortableText } from 'astro-portabletext';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { PAGES_QUERY, sanityClient } from '../lib/sanity';
+
+export async function getStaticPaths() {
+  const pages = await sanityClient.fetch(PAGES_QUERY);
+
+  return pages.map((page) => ({
+    params: {slug: page.slug},
+    props: {page},
+  }));
+}
+
+const { page } = Astro.props;
+---
+
+<SiteLayout title={`${page.title} | test-astro`}>
+  <article>
+    <h1>{page.title}</h1>
+    {page.body?.length > 0 && (
+      <div class="portable-text"><PortableText value={page.body} /></div>
+    )}
+  </article>
+</SiteLayout>

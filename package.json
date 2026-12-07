@@ -13,9 +13,13 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
+    "@sanity/astro": "^4.1.2",
+    "@sanity/image-url": "^2.2.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.4.14",
+    "astro-portabletext": "^1.0.1",
+    "groq": "^6.27.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }

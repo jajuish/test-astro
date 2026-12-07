@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {
+  BLOG_ARTICLES_QUERY,
+  getSanityImageUrl,
+  sanityClient,
+} from '../../lib/sanity';
+
+const articles = await sanityClient.fetch(BLOG_ARTICLES_QUERY);
+---
+
+<SiteLayout title="Blog | test-astro" description="The latest articles from our team.">
+  <h1>Blog</h1>
+  {articles.length > 0 ? (
+    <div class="article-list">
+      {articles.map((article) => {
+        const imageUrl = getSanityImageUrl(article.mainImage, 900);
+
+        return (
+          <article class="article-card">
+            {imageUrl && (
+              <img class="article-image" src={imageUrl} alt="" loading="lazy" />
+            )}
+            <p class="article-meta">
+              {article.publishedAt && new Date(article.publishedAt).toLocaleDateString()}
+            </p>
+            <h2><a href={`/blog/${article.slug}/`}>{article.title}</a></h2>
+            {article.excerpt && <p>{article.excerpt}</p>}
+          </article>
+        );
+      })}
+    </div>
+  ) : (
+    <p>No published articles yet. Publish an article in the standalone Studio to see it here.</p>
+  )}
+</SiteLayout>
